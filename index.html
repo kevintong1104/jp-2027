@@ -708,6 +708,8 @@
     ]},
     { date: '2027-01-22', wd: '五', area: 'hokkaido', title: '回東京，飛北海道', who: '凱文・Ann・Owen', together: true, items: [
       { time: '10:00', title: 'Airbnb 退房', desc: '10:00 前退房，到 14:31 搭車前還有時間', tags: ['hotel'], fam: 'all' },
+      { time: '上午備案', title: '湯澤草莓村（湯沢いちご村）', desc: '10:00～16:00（最後入園15:30）；2027 年預計 1 月中旬開園，1/22 是否營業待確認。不接受預約，1 月以秤重採買為主。車站搭計程車約 5 分鐘／步行約 20～25 分鐘。先確認寄放雪板與行李，若排隊太久就不去。', tags: ['free'], fam: 'all', link: 'https://www.e-yuzawa.gr.jp/sightseeing_p/yukiguni_agripark_strawberry_village/', linkLabel: '草莓村營業資訊' },
+      { time: '午餐後備案', title: '溫泉珈琲 水屋（HATAGO井仙 1F）', desc: '車站西口正對面，步行約 100 公尺／1 分鐘；9:00～18:00（最後點餐17:30）。有熱咖啡、溫泉布丁、蛋糕，適合室內休息避寒；9 人座位未保證。13:50 前領回行李。', tags: ['food', 'free'], fam: 'all', link: 'https://hatago-isen.jp/', linkLabel: '水屋官網' },
       { time: '14:31', title: '越後湯澤 → 東京', desc: 'JR 新幹線 Tanigawa 76，15:44 抵達；越後湯澤 13／14 號月台，6 號車：5A、5B、5C、5D、5E、6B、6C、6D、6E（共 9 位）', tags: ['shinkansen'], fam: 'all' },
       { time: '15:44', title: '星羽家・Remi家 留在東京', desc: '不飛北海道；東京住宿和行程規劃中', tags: ['free'], fam: ['mojin', 'axu'] },
       { time: '15:44', title: '東京 → 羽田機場', desc: '前往羽田 第 2 航廈', tags: ['train'] },
@@ -831,7 +833,7 @@
           ${it.time ? `<div class="tl-time">${esc(it.time)}</div>` : ''}
           <p class="tl-title">${esc(it.title)}</p>
           ${it.desc ? `<p class="tl-desc">${esc(it.desc)}</p>` : ''}
-          ${it.link ? `<p class="tl-desc"><a class="map-link" href="${it.link}" target="_blank" rel="noopener">よしだや 地圖 ↗</a></p>` : ''}
+          ${it.link ? `<p class="tl-desc"><a class="map-link" href="${it.link}" target="_blank" rel="noopener">${esc(it.linkLabel || 'よしだや 地圖')} ↗</a></p>` : ''}
           ${it.tags.length || it.fam ? `<div class="tl-tags">${famTag(it.fam)}${it.tags.map(t => `<span class="tag" style="background:${TAGS[t].c}">${TAGS[t].t}</span>`).join('')}</div>` : ''}
         </div>
       </li>`).join('');
